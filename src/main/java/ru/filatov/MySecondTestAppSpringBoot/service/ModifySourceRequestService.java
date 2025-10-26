@@ -12,7 +12,8 @@ public class ModifySourceRequestService implements ModifyRequestService {
 
     @Override
     public void modify(Request request) {
-        request.setSource("Service1-Modified");
+        request.setSource("Service1");
+        request.setRequestTime(System.currentTimeMillis());
 
         HttpEntity<Request> httpEntity = new HttpEntity<>(request);
 

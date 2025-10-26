@@ -30,6 +30,8 @@ public class Request {
 
     private String source;
 
+    private Long requestTime;
+
     @Min(value = 1, message = "communicationId must be at least 1")
     @Max(value = 100000, message = "communicationId must be at most 100000")
     private int communicationId;
