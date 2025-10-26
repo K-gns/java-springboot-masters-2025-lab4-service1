@@ -4,7 +4,9 @@ package ru.filatov.MySecondTestAppSpringBoot.model;
 public enum Systems {
     ERP("Enterprise Resource Planning"),
     CRM("Customer Relationship Management"),
-    WMS("Warehouse Management System");
+    WMS("Warehouse Management System"),
+    Service1("Service 1"),
+    Service2("Service 2");
 
     private final String description;
 

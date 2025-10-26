@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import ru.filatov.MySecondTestAppSpringBoot.exception.ValidationFailedException;
 import ru.filatov.MySecondTestAppSpringBoot.model.*;
+import ru.filatov.MySecondTestAppSpringBoot.service.ModifyRequestService;
 import ru.filatov.MySecondTestAppSpringBoot.service.ModifyResponseService;
 import ru.filatov.MySecondTestAppSpringBoot.service.ValidationService;
 import ru.filatov.MySecondTestAppSpringBoot.util.DateTimeUtil;
@@ -25,12 +26,15 @@ public class MyController {
 
     private final ValidationService validationService;
     private final ModifyResponseService modifyResponseService;
+    private final ModifyRequestService modifyRequestService;
 
     @Autowired
     public MyController(ValidationService validationService,
-                        @Qualifier("ModifySystemTimeResponseService") ModifyResponseService modifyResponseService) {
+                        @Qualifier("ModifySystemTimeResponseService") ModifyResponseService modifyResponseService,
+                        @Qualifier("modifySourceRequestService") ModifyRequestService modifyRequestService ) {
         this.validationService = validationService;
         this.modifyResponseService = modifyResponseService;
+        this.modifyRequestService = modifyRequestService;
     }
 
     @PostMapping(value = "/feedback")
@@ -82,6 +86,9 @@ public class MyController {
         }
 
         modifyResponseService.modify(response);
+
+        log.info("Отправка в Сервис 2: {}", request);
+        modifyRequestService.modify(request);
 
         log.info("Ответ после модификации: {}", response);
 
